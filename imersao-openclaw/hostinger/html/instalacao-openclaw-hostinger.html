@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imersão OpenClaw | Instalação na Hostinger</title>
+  <meta name="description" content="Guia prático para instalar OpenClaw em uma VPS Hostinger com segurança básica, SSH, firewall, daemon e acesso ao dashboard via túnel." />
+  <style>
+    :root{--bg:#0c0a07;--bg2:#15100a;--panel:#18130c;--panel2:#211a10;--cream:#f7ead4;--text:#eadcc4;--muted:#b9aa8f;--dim:#83745e;--gold:#d6a84f;--gold2:#f0cb78;--olive:#a9bb73;--red:#e17b63;--green:#98d17a;--blue:#8fb8ff;--line:rgba(247,234,212,.14);--line2:rgba(240,203,120,.35);--code:#080604;--shadow:0 28px 90px rgba(0,0,0,.42);--radius:28px;--max:1180px;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;color-scheme:dark}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);background:radial-gradient(circle at 10% 0%,rgba(214,168,79,.18),transparent 32rem),radial-gradient(circle at 88% 12%,rgba(169,187,115,.12),transparent 32rem),linear-gradient(180deg,#070604 0%,var(--bg) 45%,#130f09 100%);color:var(--text);line-height:1.55}a{color:inherit}button{font:inherit}::selection{background:rgba(214,168,79,.35)}
+    .top{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:rgba(12,10,7,.82);backdrop-filter:blur(18px)}.nav{max-width:var(--max);margin:0 auto;padding:13px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,#70531e);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 0 32px rgba(214,168,79,.25);position:relative}.logo:after{content:"";position:absolute;inset:10px;border:1px solid rgba(12,10,7,.7);border-radius:50%}.brand b{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:1px}.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.links a,.links button{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--muted);padding:8px 11px;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}.links a:hover,.links button:hover{border-color:var(--line2);color:var(--cream)}
+    .hero{max-width:var(--max);margin:0 auto;padding:68px 22px 34px;display:grid;grid-template-columns:minmax(0,1.1fr) 380px;gap:28px}.hero-main,.hero-side,.section,.card,.callout,.toc{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:var(--shadow)}.hero-main{border-radius:34px;padding:clamp(30px,5vw,58px);min-height:540px;position:relative;overflow:hidden}.hero-main:before{content:"";position:absolute;width:580px;height:580px;border-radius:50%;right:-220px;top:-230px;background:radial-gradient(circle,rgba(214,168,79,.23),transparent 63%)}.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(214,168,79,.28);border-radius:999px;padding:8px 12px;background:rgba(214,168,79,.08);color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:1}.dot{width:7px;height:7px;border-radius:50%;background:var(--olive);box-shadow:0 0 20px rgba(169,187,115,.9)}h1,h2,h3,h4,p{margin-top:0}h1{position:relative;z-index:1;margin:34px 0 0;max-width:10.7ch;font-family:var(--serif);font-weight:500;font-size:clamp(54px,8.4vw,108px);line-height:.88;letter-spacing:-.06em;color:var(--cream)}.lede{position:relative;z-index:1;margin:30px 0 0;max-width:760px;font-size:clamp(20px,2.1vw,28px);line-height:1.24;letter-spacing:-.035em;color:#e5d4b9}.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:42px;position:relative;z-index:1}.metric{border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(12,10,7,.38)}.metric b{display:block;color:var(--gold2);font-size:25px;letter-spacing:-.04em}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:700}.hero-side{border-radius:34px;padding:24px;display:flex;flex-direction:column;gap:18px;justify-content:space-between;background:linear-gradient(180deg,rgba(33,27,18,.94),rgba(12,10,7,.95))}.side-title{font-size:30px;line-height:1;letter-spacing:-.05em;color:var(--cream);margin:8px 0 0}.mini{border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.04);padding:14px}.mini strong{display:block;color:var(--cream);font-size:14px}.mini span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 22px 80px}.section{border-radius:34px;margin-top:26px;padding:clamp(24px,4vw,44px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.kicker{color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}h2{font-size:clamp(34px,5vw,60px);line-height:.95;letter-spacing:-.06em;color:var(--cream);margin-bottom:0;max-width:820px}.note{color:var(--muted);font-size:15px;max-width:430px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{border-radius:var(--radius);padding:24px;box-shadow:none;background:rgba(255,255,255,.03)}.card.featured{border-color:rgba(214,168,79,.45);background:linear-gradient(135deg,rgba(214,168,79,.14),rgba(255,255,255,.025))}.card h3{font-size:24px;line-height:1.05;letter-spacing:-.04em;margin:0;color:var(--cream)}.card p,.card li{color:var(--muted);font-size:14px}.card p{margin:9px 0 0}.card ul{margin:14px 0 0;padding-left:20px}.card li+li{margin-top:7px}.pill{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:5px 9px;color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.callout{border-radius:var(--radius);padding:24px;background:linear-gradient(135deg,rgba(214,168,79,.12),rgba(169,187,115,.055));box-shadow:none}.callout.warning{border-color:rgba(225,123,99,.32);background:rgba(225,123,99,.07)}.callout h3{margin:0 0 8px;color:var(--gold2);font-size:22px}.callout.warning h3{color:#ffb09d}.callout p{color:#e8d8bd;margin:0}.toc{border-radius:var(--radius);padding:20px;box-shadow:none}.toc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.toc a{border:1px solid var(--line);border-radius:16px;padding:13px;text-decoration:none;background:rgba(255,255,255,.025);display:block;color:var(--muted);font-size:13px;font-weight:750}.toc a:hover{border-color:var(--line2);color:var(--cream)}.toc a b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+    .step{border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.025);overflow:hidden;margin-top:14px}.step-head{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(214,168,79,.12),transparent)}.num{color:var(--gold2);font-size:13px;font-weight:900;letter-spacing:.12em}.step-head h3{margin:0;color:var(--cream);font-size:25px;letter-spacing:-.04em;line-height:1.05}.step-body{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px}.step-body p{color:var(--muted);font-size:15px}.codeblock{position:relative;margin:0;border:1px solid var(--line);border-radius:18px;background:var(--code);overflow:hidden}.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--dim);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.copy{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--muted);padding:5px 9px;font-size:11px;cursor:pointer}.copy:hover{color:var(--cream);border-color:var(--line2)}pre{margin:0;padding:16px;overflow:auto;color:#f1dfbf;font:13px/1.55 var(--mono);white-space:pre-wrap}.checklist{display:grid;gap:10px}.check{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.025);color:var(--muted);font-size:14px}.box{width:18px;height:18px;border:1px solid var(--line2);border-radius:5px;flex:0 0 auto;margin-top:1px}.footer{max-width:var(--max);margin:0 auto;padding:0 22px 50px;color:var(--dim);font-size:13px}.good{color:#c9e99c}.bad{color:#f0a28f}.blue{color:#b8d1ff}
+    @media(max-width:1000px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-metrics,.grid2,.grid3,.toc-grid{grid-template-columns:1fr}.links{display:none}.section-head{display:block}.note{max-width:none;margin-top:12px}.step-head{grid-template-columns:1fr}.step-body{grid-template-columns:1fr}.hero-main{min-height:auto}}
+    @media print{body{background:#fff;color:#111}.top{display:none}.hero,.wrap,.footer{max-width:none;padding-left:0;padding-right:0}.hero{display:block;padding-top:0}.hero-side{margin-top:14px}.hero-main,.hero-side,.section,.card,.callout,.step,.toc,.codeblock,.check{background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#ddd!important;break-inside:avoid}.hero-main:before{display:none}h1,h2,h3,.card h3,.step-head h3{color:#111!important}.kicker,.num,.badge,.pill{color:#75520f!important;border-color:#ddd!important;background:#fff!important}.note,.card p,.card li,.step-body p,.check{color:#333!important}pre{color:#111;background:#f7f7f7}.copy{display:none}}
+
+    /* AI Builders site-style override: clean white/zinc/blue */
+    :root{
+      --bg:#ffffff;--bg2:#fafafa;--panel:#ffffff;--panel2:#f4f4f5;--cream:#09090b;--text:#27272a;--muted:#71717a;--dim:#a1a1aa;--gold:#2563eb;--gold2:#2563eb;--olive:#10b981;--red:#dc2626;--green:#16a34a;--blue:#2563eb;--line:rgba(24,24,27,.10);--line2:rgba(37,99,235,.24);--code:#09090b;--shadow:0 18px 50px rgba(24,24,27,.07);--radius:28px;--radius2:18px;color-scheme:light;
+    }
+    body{background:#fff;color:var(--text)}
+    .top{border-bottom:1px solid rgba(24,24,27,.10);background:rgba(255,255,255,.90);backdrop-filter:blur(18px)}
+    .nav{max-width:1024px;height:64px;padding-top:0;padding-bottom:0}.brand b{color:#18181b}.brand span{color:#71717a}.logo{border-radius:10px;background:linear-gradient(135deg,#18181b,#3f3f46);box-shadow:none}.logo:after{border-color:rgba(255,255,255,.65)}
+    .links a,.links button{border-color:transparent;background:transparent;color:#71717a}.links a:hover,.links button:hover{background:#f4f4f5;border-color:transparent;color:#18181b}
+    .hero{max-width:1024px;padding-top:56px;grid-template-columns:minmax(0,1.12fr) 350px}.hero-main,.hero-side,.section,.card,.callout,.lesson,.toc{border-color:rgba(24,24,27,.10);background:#fff;box-shadow:var(--shadow)}
+    .hero-main{min-height:520px;background:linear-gradient(180deg,#fff,#fafafa)}.hero-main:before{background:radial-gradient(circle,rgba(37,99,235,.12),transparent 62%)}
+    .badge{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}.dot{background:#2563eb;box-shadow:0 0 18px rgba(37,99,235,.38)}
+    h1,h2,.side-title,.card h3,.lesson-head h3{color:#09090b}.lede{color:#3f3f46}.hero-metrics{gap:10px}.metric{border-color:#e4e4e7;background:#fff}.metric b{color:#18181b}.metric span{color:#71717a}
+    .hero-side{background:#fafafa}.mini{background:#fff;border-color:#e4e4e7}.mini strong{color:#18181b}.mini span{color:#71717a}.kicker{color:#2563eb}.section{background:#fff}.note{color:#71717a}.toc{background:#fafafa}.toc a{background:#fff;border-color:#e4e4e7;color:#71717a}.toc a:hover{border-color:#93c5fd;color:#18181b}.toc a b{color:#2563eb}
+    .card{background:#fff;border-color:#e4e4e7}.card p,.card li{color:#52525b}.callout{background:#eff6ff;border-color:#bfdbfe}.callout h3{color:#1d4ed8}.callout p{color:#1e3a8a}.warning{background:#fef2f2;border-color:#fecaca}.warning h3{color:#b91c1c}.bad{color:#dc2626}.good{color:#15803d}.blue{color:#2563eb}
+    .lesson{background:#fff;border-color:#e4e4e7}.lesson-head{background:#f8fafc;border-bottom-color:#e4e4e7}.time{color:#2563eb}.outcome{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}.lesson-body{background:#fff}.teacher,.student{background:#fafafa;border-color:#e4e4e7}.teacher h4,.student h4{color:#18181b}.teacher p,.student p,.teacher li,.student li{color:#52525b}.quote{border-left-color:#2563eb;color:#27272a!important}
+    .codeblock{border-color:#27272a;background:#09090b;box-shadow:0 16px 40px rgba(24,24,27,.10)}.codebar{border-bottom-color:#27272a;color:#a1a1aa;background:#18181b}.copy{border-color:#3f3f46;background:#27272a;color:#d4d4d8}.copy:hover{border-color:#60a5fa;color:#fff}pre{color:#f4f4f5}
+    .check{background:#fff;border-color:#e4e4e7;color:#52525b}.box{border-color:#93c5fd}.day-title{border-bottom-color:#e4e4e7}.day-title h3{color:#09090b}.day-title p{color:#71717a}.tag{background:#ecfdf5;border-color:#bbf7d0;color:#15803d}
+    .table{border-color:#e4e4e7;background:#fff}.table th{background:#f8fafc;color:#2563eb;border-bottom-color:#e4e4e7}.table td{color:#52525b;border-bottom-color:#e4e4e7}.step{background:#fff;border-color:#e4e4e7}.step:before{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}.step strong{color:#18181b}.step span{color:#52525b}.footer{max-width:1024px;color:#71717a}
+    code{border-radius:6px;background:#f4f4f5;color:#18181b;padding:.1em .3em;font-size:.92em}.codeblock code, pre code{background:transparent;color:inherit;padding:0}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.nav{height:auto;padding-top:13px;padding-bottom:13px}}
+
+    /* installation guide supplements */
+    .brand{text-decoration:none}.hero-main{background:linear-gradient(180deg,#fff,#fafafa)}.hero-main:before{background:radial-gradient(circle,rgba(37,99,235,.12),transparent 62%)}
+    .pill{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}.card.featured{background:#eff6ff;border-color:#bfdbfe}.step{background:#fff;border-color:#e4e4e7}.step-head{background:#f8fafc;border-bottom-color:#e4e4e7}.num{color:#2563eb}.step-body p{color:#52525b}.callout.warning{background:#fef2f2;border-color:#fecaca}.callout.warning h3{color:#b91c1c}.callout.warning p{color:#7f1d1d}.codebar span{color:#a1a1aa}.copy{border-color:#3f3f46;background:#27272a;color:#d4d4d8}.copy:hover{border-color:#60a5fa;color:#fff}
+
+    .runas{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.runas.local{background:#f4f4f5;color:#3f3f46;border:1px solid #e4e4e7}.runas.root{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.runas.user{background:#ecfdf5;color:#166534;border:1px solid #bbf7d0}.runas.tunnel{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}.who{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);padding:12px;color:var(--muted);font-size:14px}.who strong{color:var(--cream)}
+  </style>
+</head>
+<body>
+<header class="top">
+  <nav class="nav">
+    <a class="brand" href="guia-participantes-openclaw.html"><div class="logo" aria-hidden="true"></div><div><b>AI Builders</b><span>Guia do aluno · OpenClaw na VPS</span></div></a>
+    <div class="links"><a href="#vps">VPS</a><a href="#instalacao">Instalação</a><a href="#seguranca">Segurança</a><a href="#checklist">Checklist</a><button onclick="window.print()">PDF</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-main">
+      <div class="badge"><span class="dot"></span> Guia de instalação</div>
+      <h1>OpenClaw na Hostinger</h1>
+      <p class="lede">Siga este guia para instalar o seu próprio OpenClaw em uma VPS Hostinger, deixar o Gateway rodando 24/7 e acessar o dashboard com segurança.</p>
+      <div class="hero-metrics">
+        <div class="metric"><b>KVM2</b><span>recomendado para começar</span></div>
+        <div class="metric"><b>24.04</b><span>Ubuntu LTS</span></div>
+        <div class="metric"><b>18789</b><span>porta local, não pública</span></div>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <div><div class="kicker">Decisão rápida</div><h2 class="side-title">KVM1 roda. KVM2 dá mais folga.</h2></div>
+      <div class="mini"><strong>Para laboratório</strong><span>KVM1 com 1 vCPU, 4 GB RAM e 50 GB NVMe roda OpenClaw básico.</span></div>
+      <div class="mini"><strong>Recomendado</strong><span>KVM2 com 2 vCPU, 8 GB RAM e 100 GB NVMe dá margem para dashboard, browser e automações.</span></div>
+      <div class="mini"><strong>Regra de ouro</strong><span>Instale primeiro. Teste depois. Só então conecte canais e automações.</span></div>
+    </aside>
+  </section>
+
+  <div class="wrap">
+    <section class="section" id="vps">
+      <div class="section-head"><div><div class="kicker">01 · escolha da VPS</div><h2>Qual plano você deve usar?</h2></div><p class="note">A pergunta real não é só “roda?”. É “roda com folga para você usar sem travar quando abrir dashboard, navegador e integrações?”.</p></div>
+      <div class="grid2">
+        <div class="card"><span class="pill">KVM 1</span><h3>Funciona para laboratório.</h3><p>1 vCPU · 4 GB RAM · 50 GB NVMe · 4 TB banda</p><ul><li>Bom para experimentar com baixo custo.</li><li>Roda Telegram/WhatsApp e tarefas leves.</li><li>Menos confortável com browser, subagentes e build pesado.</li></ul></div>
+        <div class="card featured"><span class="pill">KVM 2 · recomendado</span><h3>Melhor para uso real.</h3><p>2 vCPU · 8 GB RAM · 100 GB NVMe · 8 TB banda</p><ul><li>Mais previsível para usar no dia a dia.</li><li>Tem folga para dashboard, browser e ferramentas.</li><li>É o perfil anunciado pela Hostinger para OpenClaw on VPS.</li></ul></div>
+      </div>
+      <div class="callout" style="margin-top:16px"><h3>Recomendação prática</h3><p>Se você quer só testar, KVM1 serve. Se quer usar de verdade, escolha KVM2. A diferença de preço é pequena perto da dor de uma VPS sem folga.</p></div>
+    </section>
+
+    <section class="section" id="pre-requisitos">
+      <div class="section-head"><div><div class="kicker">02 · antes de começar</div><h2>O que você precisa ter em mãos.</h2></div><p class="note">Separe isso antes de abrir o terminal. Metade dos problemas de instalação é falta de preparo, a outra metade é copiar comando no lugar errado.</p></div>
+      <div class="grid3">
+        <div class="card"><h3>VPS criada</h3><p>Uma VPS Hostinger com Ubuntu 24.04 LTS e acesso root inicial.</p></div>
+        <div class="card"><h3>Chave SSH</h3><p>Seu computador precisa conseguir acessar a VPS por SSH. O passo 00 mostra como gerar e cadastrar a chave na Hostinger.</p></div>
+        <div class="card"><h3>API/modelo</h3><p>Você vai precisar de créditos integrados da Hostinger ou chave de provedor como OpenAI, Anthropic, Gemini ou OpenRouter.</p></div>
+        <div class="card"><h3>Bot do Telegram</h3><p>Opcional, mas recomendado. Crie um bot no BotFather se quiser conversar com seu agente pelo Telegram.</p></div>
+        <div class="card"><h3>Domínio não obrigatório</h3><p>Para este guia, você não precisa de domínio. O dashboard será acessado via túnel SSH.</p></div>
+        <div class="card"><h3>Calma operacional</h3><p>Não feche sessões antigas antes de testar as novas. Isso evita o clássico “me tranquei fora da VPS”.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="kicker">02 · mapa</div><h2>O que você vai configurar.</h2></div><p class="note">Siga nessa ordem para reduzir risco de se trancar fora da VPS ou deixar algo exposto sem querer.</p></div>
+      <div class="toc"><div class="toc-grid"><a href="#passo0"><b>0</b>Chave SSH</a><a href="#passo1"><b>1</b>Atualizar VPS</a><a href="#passo2"><b>2</b>Usuário normal</a><a href="#passo3"><b>3</b>SSH seguro</a><a href="#passo4"><b>4</b>Firewall</a><a href="#passo5"><b>5</b>OpenClaw</a><a href="#passo6"><b>6</b>Daemon</a><a href="#passo7"><b>7</b>Túnel</a><a href="#passo8"><b>8</b>Auditoria</a><a href="#erros-comuns"><b>!</b>Erros comuns</a></div></div>
+      <div class="grid3" style="margin-top:14px">
+        <div class="card"><span class="runas local">seu computador</span><h3>Local</h3><p>Comandos que você roda no Mac, Windows ou Linux antes de entrar na VPS. Exemplo: gerar chave SSH e abrir túnel.</p></div>
+        <div class="card"><span class="runas root">root na VPS</span><h3>Root</h3><p>Comandos iniciais de administração. Use só até criar o usuário <code>builder</code> e preparar o servidor.</p></div>
+        <div class="card"><span class="runas user">builder na VPS</span><h3>Builder</h3><p>Usuário normal que vai rodar o OpenClaw no dia a dia. A partir da instalação, quase tudo acontece nele.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="instalacao">
+      <div class="section-head"><div><div class="kicker">04 · passo a passo</div><h2>Da VPS vazia ao dashboard funcionando.</h2></div><p class="note">Substitua <code>IP_DA_VPS</code> pelo IP da Hostinger. Usei <code>builder</code> como usuário exemplo.</p></div>
+
+      <div class="step" id="passo0"><div class="step-head"><div class="num">00</div><h3>Adicionar sua chave SSH na Hostinger.</h3></div><div class="step-body"><div><span class="runas local">rode no seu computador</span><p>Antes de entrar na VPS, cadastre sua chave pública no hPanel. Isso permite acessar o servidor sem senha e deixa o restante do hardening seguro.</p><p><strong>Onde clicar:</strong> Hostinger hPanel → VPS → escolha sua VPS → Manage/Gerenciar → SSH keys/Chaves SSH → Add SSH key/Adicionar chave SSH. Cole a chave pública, salve e reinicie a VPS se a Hostinger pedir.</p><p>Depois, o comando de conexão é igual em todos os sistemas: <code>ssh root@IP_DA_VPS</code>.</p><p>Se você ainda não tem uma chave SSH no seu computador, gere uma usando o bloco do seu sistema operacional.</p></div><div>
+          <div class="codeblock"><div class="codebar"><span>macOS / Linux</span><button class="copy">copiar</button></div><pre><code># 1) Ver se você já tem uma chave
+ls ~/.ssh/id_ed25519.pub
+
+# 2) Se não existir, gerar uma nova
+ssh-keygen -t ed25519 -C "seu-email@example.com"
+
+# 3) Mostrar a chave pública para colar na Hostinger
+cat ~/.ssh/id_ed25519.pub
+
+# macOS opcional: copiar direto
+pbcopy &lt; ~/.ssh/id_ed25519.pub</code></pre></div>
+          <div class="codeblock" style="margin-top:14px"><div class="codebar"><span>windows powershell</span><button class="copy">copiar</button></div><pre><code># 1) Ver se você já tem uma chave
+dir $env:USERPROFILE\.ssh\id_ed25519.pub
+
+# 2) Se não existir, gerar uma nova
+ssh-keygen -t ed25519 -C "seu-email@example.com"
+
+# 3) Mostrar a chave pública para colar na Hostinger
+type $env:USERPROFILE\.ssh\id_ed25519.pub
+
+# 4) Copiar direto para a área de transferência
+Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard</code></pre></div>
+        </div></div></div>
+
+      <div class="callout" style="margin-top:14px"><h3>Importante</h3><p>Cole sempre a chave <strong>pública</strong>, o arquivo que termina em <code>.pub</code>. Nunca cole sua chave privada. Chave privada é senha mestra. Não mande para ninguém, nem para suporte, nem para seu eu cansado às 2 da manhã.</p></div>
+
+      <div class="step" id="passo1"><div class="step-head"><div class="num">01</div><h3>Entrar como root e atualizar o sistema.</h3></div><div class="step-body"><div><span class="runas root">rode como root na VPS</span><p>Primeira entrada na sua VPS. Rode <code>ssh root@IP_DA_VPS</code> no seu computador. Depois que entrar, os comandos <code>apt</code> rodam dentro da VPS como root.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>ssh root@IP_DA_VPS
+apt update && apt upgrade -y
+apt install -y curl ca-certificates gnupg ufw fail2ban unattended-upgrades</code></pre></div></div></div></div>
+
+      <div class="step" id="passo2"><div class="step-head"><div class="num">02</div><h3>Criar usuário normal com sudo.</h3></div><div class="step-body"><div><span class="runas root">rode como root na VPS</span><p>Ainda logado como root na VPS, crie o usuário <code>builder</code>. O teste <code>ssh builder@IP_DA_VPS</code> deve ser feito em outro terminal do seu computador antes de fechar a sessão root.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>adduser builder
+usermod -aG sudo builder
+rsync --archive --chown=builder:builder ~/.ssh /home/builder
+
+# Em outro terminal, teste:
+ssh builder@IP_DA_VPS
+sudo whoami</code></pre></div></div><div class="who"><strong>Depois desse teste:</strong> continue os próximos passos logado como <code>builder</code>, não como <code>root</code>. Quando precisar de permissão administrativa, use <code>sudo</code>.</div></div>
+
+      <div class="step" id="passo3"><div class="step-head"><div class="num">03</div><h3>Travar SSH.</h3></div><div class="step-body"><div><span class="runas user">rode como builder na VPS</span><p>Agora já logado como <code>builder</code> na VPS, trave o SSH. Só faça isso depois que o login do usuário novo funcionar. Se você errar aqui e fechar o terminal antigo, pode se trancar fora da VPS.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>sudo tee /etc/ssh/sshd_config.d/99-openclaw-hardening.conf &gt; /dev/null &lt;&lt;'EOF'
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+X11Forwarding no
+AllowUsers builder
+EOF
+
+sudo sshd -t
+sudo systemctl reload ssh</code></pre></div></div></div></div>
+
+      <div class="step" id="passo4"><div class="step-head"><div class="num">04</div><h3>Ativar firewall.</h3></div><div class="step-body"><div><span class="runas user">rode como builder na VPS</span><p>Deixe entrada bloqueada por padrão e libere só SSH. Não abra a porta 18789 publicamente. Essa porta é o painel de controle do seu agente.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status verbose</code></pre></div></div></div>
+
+      <div class="step" id="passo5"><div class="step-head"><div class="num">05</div><h3>Instalar OpenClaw.</h3></div><div class="step-body"><div><span class="runas user">rode como builder na VPS</span><p>Use o installer oficial. Ele cuida do Node recomendado e abre o fluxo inicial de configuração.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>curl -fsSL https://openclaw.ai/install.sh | bash
+source ~/.bashrc
+openclaw --version
+openclaw doctor</code></pre></div></div></div>
+
+      <div class="step" id="passo6"><div class="step-head"><div class="num">06</div><h3>Instalar Gateway como serviço.</h3></div><div class="step-body"><div><span class="runas user">rode como builder na VPS</span><p>O Gateway precisa continuar rodando quando você sai do terminal. Por isso vamos instalar como serviço e habilitar o usuário para manter serviços ativos.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>openclaw onboard --install-daemon
+sudo loginctl enable-linger builder
+systemctl --user status openclaw-gateway.service
+openclaw gateway status</code></pre></div></div></div>
+
+      <div class="step" id="passo7"><div class="step-head"><div class="num">07</div><h3>Acessar dashboard via túnel SSH.</h3></div><div class="step-body"><div><span class="runas tunnel">rode no seu computador</span><p>Este comando roda no seu computador, não dentro da VPS. Ele abre um túnel local: o Gateway fica na VPS e você acessa pelo navegador do seu computador.</p><div class="codeblock"><div class="codebar"><span>terminal local</span><button class="copy">copiar</button></div><pre><code>ssh -L 18789:127.0.0.1:18789 builder@IP_DA_VPS
+
+# Depois abra no navegador:
+http://127.0.0.1:18789</code></pre></div></div></div>
+
+      <div class="step" id="passo8"><div class="step-head"><div class="num">08</div><h3>Rodar auditoria de segurança.</h3></div><div class="step-body"><div><span class="runas user">rode como builder na VPS</span><p>Depois de instalar e antes de usar com dados reais, rode a auditoria. Ela pega erros clássicos de autenticação, permissões e exposição.</p><div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>openclaw security audit
+openclaw security audit --fix
+openclaw security audit --deep</code></pre></div></div></div>
+    </section>
+
+    <section class="section" id="erros-comuns">
+      <div class="section-head"><div><div class="kicker">05 · erros comuns</div><h2>Se o SSH reclamar da identidade da VPS.</h2></div><p class="note">Esse erro aparece bastante quando você reinstala a VPS, troca o sistema operacional ou reaproveita um IP que já tinha sido usado antes.</p></div>
+      <div class="card">
+        <h3>Erro: REMOTE HOST IDENTIFICATION HAS CHANGED</h3>
+        <p>O seu computador guardou uma chave antiga para esse IP no arquivo <code>known_hosts</code>. Se você acabou de criar ou reinstalar a VPS na Hostinger, normalmente basta remover a chave antiga e conectar de novo.</p>
+        <div class="codeblock" style="margin-top:14px"><div class="codebar"><span>macOS / Linux / Windows PowerShell</span><button class="copy">copiar</button></div><pre><code>ssh-keygen -R IP_DA_VPS
+ssh root@IP_DA_VPS</code></pre></div>
+        <p style="margin-top:14px"><strong>Exemplo:</strong> se o IP for <code>76.13.235.189</code>, rode:</p>
+        <div class="codeblock" style="margin-top:14px"><div class="codebar"><span>exemplo</span><button class="copy">copiar</button></div><pre><code>ssh-keygen -R 76.13.235.189
+ssh root@76.13.235.189</code></pre></div>
+      </div>
+      <div class="callout warning" style="margin-top:16px"><h3>Quando NÃO aceitar</h3><p>Se você não reinstalou a VPS, não trocou o sistema e não esperava mudança nenhuma, pare e confira no painel da Hostinger. Esse aviso também pode indicar ataque man-in-the-middle. Na prática do curso, ele deve aparecer principalmente por VPS recém-criada/reinstalada.</p></div>
+    </section>
+
+    <section class="section" id="seguranca">
+      <div class="section-head"><div><div class="kicker">06 · segurança</div><h2>Segurança mínima antes de usar.</h2></div><p class="note">Quando você conecta tools, mensagens e arquivos, o agente ganha poder real. Segurança básica aqui não é frescura, é cinto de segurança.</p></div>
+      <div class="grid2">
+        <div class="card"><h3>Faça</h3><ul><li>Use Ubuntu 24.04 LTS.</li><li>Use SSH por chave.</li><li>Desative login root por SSH.</li><li>Mantenha UFW ativo.</li><li>Acesse dashboard por túnel SSH ou Tailscale.</li><li>Use token/senha no Gateway.</li><li>Rode <code>openclaw security audit</code>.</li><li>Faça snapshot depois da instalação limpa.</li></ul></div>
+        <div class="card"><h3>Não faça</h3><ul><li>Não rode tudo como root.</li><li>Não deixe SSH com senha aberto.</li><li>Não exponha <code>18789</code> para a internet.</li><li>Não use <code>gateway.auth.mode = none</code> em VPS pública.</li><li>Não divida o mesmo Gateway com pessoas fora da sua fronteira de confiança.</li><li>Não coloque contas pessoais sensíveis em uma VPS compartilhada com outras pessoas.</li></ul></div>
+      </div>
+      <div class="callout warning" style="margin-top:16px"><h3>Modelo mental correto</h3><p>Pense no OpenClaw como um assistente pessoal com ferramentas, não como um SaaS multiusuário pronto. Um Gateway deve representar você ou um grupo pequeno que compartilha a mesma confiança.</p></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="kicker">07 · opcional</div><h2>Opcional: Tailscale para reduzir exposição.</h2></div><p class="note">Não é obrigatório no começo. Mas se você for manter a VPS ligada por muito tempo, Tailscale ajuda a reduzir exposição pública e facilita acesso seguro.</p></div>
+      <div class="codeblock"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+sudo ufw allow in on tailscale0
+sudo ufw reload</code></pre></div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="section-head"><div><div class="kicker">08 · checklist final</div><h2>Antes de considerar pronto.</h2></div><p class="note">Não pule essa parte. Se esses comandos passam, sua instalação está em bom estado inicial.</p></div>
+      <div class="grid2">
+        <div class="card"><h3>Comandos de validação</h3><div class="codeblock" style="margin-top:14px"><div class="codebar"><span>terminal</span><button class="copy">copiar</button></div><pre><code>openclaw --version
+openclaw doctor
+openclaw gateway status
+openclaw security audit
+systemctl --user status openclaw-gateway.service
+sudo ufw status verbose</code></pre></div></div>
+        <div class="card"><h3>Checklist visual</h3><div class="checklist" style="margin-top:14px"><div class="check"><span class="box"></span><span>Login com usuário normal funciona.</span></div><div class="check"><span class="box"></span><span>Root por SSH está bloqueado.</span></div><div class="check"><span class="box"></span><span>Senha por SSH está bloqueada.</span></div><div class="check"><span class="box"></span><span>UFW está ativo.</span></div><div class="check"><span class="box"></span><span>Dashboard abre via túnel SSH.</span></div><div class="check"><span class="box"></span><span>Porta 18789 não está pública.</span></div><div class="check"><span class="box"></span><span>Snapshot feito na Hostinger.</span></div></div></div>
+      </div>
+      <div class="callout" style="margin-top:16px"><h3>Resultado esperado</h3><p>Ao final, você deve conseguir conversar com o seu agente, acessar o dashboard por <code>http://127.0.0.1:18789</code> via túnel SSH, e manter o Gateway rodando mesmo depois de fechar o terminal.</p></div>
+    </section>
+  </div>
+</main>
+<footer class="footer">AI Builders · Guia do aluno · OpenClaw na Hostinger. Última revisão: 14/05/2026.</footer>
+<script>
+  function fallbackCopy(text){
+    const area=document.createElement('textarea');
+    area.value=text;
+    area.setAttribute('readonly','');
+    area.style.position='fixed';
+    area.style.left='-9999px';
+    area.style.top='0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch(e){ok=false}
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  async function copyText(text){
+    const clean=text.replace(/ /g,' ').trim();
+    if(navigator.clipboard && window.isSecureContext){
+      try{await navigator.clipboard.writeText(clean);return true}catch(e){}
+    }
+    return fallbackCopy(clean);
+  }
+
+  document.querySelectorAll('.codeblock').forEach((block)=>{
+    const btn=block.querySelector('.copy');
+    const code=block.querySelector('code');
+    if(!btn||!code)return;
+    btn.setAttribute('type','button');
+    btn.addEventListener('click',async()=>{
+      const original=btn.textContent;
+      const ok=await copyText(code.textContent||code.innerText||'');
+      btn.textContent=ok?'copiado':'não copiou';
+      btn.style.borderColor=ok?'#86efac':'#fecaca';
+      setTimeout(()=>{btn.textContent=original||'copiar';btn.style.borderColor=''},1400);
+    });
+  });
+</script>
+</body>
+</html>
